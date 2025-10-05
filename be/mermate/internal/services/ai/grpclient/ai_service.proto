@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package ai_service;
+
+option go_package = "mermate/ai_client";
+
+service DiagramGenerator {
+  rpc ProcessPrompt (PromptRequest) returns (DiagramResponse) {}
+}
+
+message PromptRequest {
+  string prompt = 1;
+}
+
+message DiagramResponse {
+  string description = 1;
+  string mermaid_diagram = 2;
+}

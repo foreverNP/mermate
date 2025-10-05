@@ -1,0 +1,5 @@
+azure-ai-inference==1.0.0b9
+grpcio==1.71.0
+grpcio-tools==1.71.0
+python-dotenv==1.1.0
+google-genai==1.10.0

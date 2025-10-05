@@ -1,0 +1,10 @@
+export const ERROR_LOGIN_FAILED = "Login failed";
+export const ERROR_REGISTRATION_FAILED = "Registration failed";
+export const ERROR_FETCH_USER_PROFILE = "Failed to fetch user profile";
+export const ERROR_FETCH_USER_SETTINGS = "Failed to fetch user settings";
+export const ERROR_UPDATE_USER_SETTINGS = "Failed to update user settings";
+export const ERROR_FETCH_CHATS = "Failed to fetch chats";
+export const ERROR_CREATE_CHAT = "Failed to create chat";
+export const ERROR_DELETE_CHAT = "Failed to delete chat";
+export const ERROR_FETCH_MESSAGES = "Failed to fetch messages";
+export const ERROR_SEND_MESSAGE = "Failed to send message";

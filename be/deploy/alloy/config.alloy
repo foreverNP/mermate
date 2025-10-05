@@ -1,0 +1,132 @@
+logging {
+  level  = "debug"
+  format = "logfmt"
+}
+
+loki.source.file "app_logs" {
+  targets = [{ "__path__" = "/var/log/mermate/app.log" }]
+  forward_to = [loki.process.main_service.receiver]
+}
+
+loki.source.file "ai_service_logs" {
+  targets = [{ "__path__" = "/var/log/ai_service/app.log" }]
+  forward_to = [loki.process.ai_service.receiver]
+}
+
+loki.process "main_service" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.json {
+    expressions = {
+      level       = "level",
+      request_id  = "ctx.request_id",
+      user_id     = "ctx.user_id",
+      message     = "message",
+      caller      = "caller",
+      timestamp   = "time",
+      method      = "method",
+      path        = "path",
+      status_code = "status_code",
+      latency     = "latency",
+      response    = "response",
+      request     = "request",
+      error       = "error",
+    }
+  }
+
+  stage.labels {
+    values = {
+      level       = "",
+      method      = "",
+      status_code = "",
+    }
+  }
+
+  stage.static_labels {
+    values = {
+      service = "mermate",
+    }
+  }
+
+  stage.structured_metadata {
+    values = {
+      request_id = "",
+      user_id    = "",
+      error      = "",
+      path       = "",
+      response   = "",
+      request    = "",
+      latency    = "",
+    }
+  }
+
+  stage.output {
+    source = "message"
+  }
+}
+
+loki.process "ai_service" {
+  forward_to = [loki.write.default.receiver]
+
+  stage.json {
+    expressions = {
+      level          = "level",
+      message        = "message",
+      timestamp      = "timestamp",
+      request_id     = "request_id",
+      user_id        = "user_id",
+      thread         = "thread",
+      path           = "path",
+      traceback      = "traceback",
+      model_name     = "model_name",
+      provider       = "provider",
+      model_priority = "model_priority",
+      prompt_preview = "prompt_preview",
+      latency_sec    = "latency_sec",
+      description    = "description",
+      diagram        = "diagram",
+      error          = "error",
+      attempt        = "attempt",
+    }
+  }
+
+  stage.labels {
+    values = {
+      level      = "",
+      model_name = "",
+      provider   = "",
+    }
+  }
+
+  stage.static_labels {
+    values = {
+      service = "ai_service",
+    }
+  }
+
+  stage.structured_metadata {
+    values = {
+      request_id     = "",
+      user_id        = "",
+      path           = "",
+      traceback      = "",
+      model_priority = "",
+      prompt_preview = "",
+      latency_sec    = "",
+      description    = "",
+      diagram        = "",
+      error          = "",
+      attempt        = "",
+    }
+  }
+
+  stage.output {
+    source = "message"
+  }
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}
